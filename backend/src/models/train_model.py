@@ -21,8 +21,10 @@ def train_model(data_path: str, target_column: str = None):
             df = pd.read_excel(data_path)
         elif data_path.endswith(".parquet"):
             df = pd.read_parquet(data_path)
-    except:
-        raise TypeError("File format is not correct.")
+        else:
+            raise TypeError("File format is not supported.")
+    except (FileNotFoundError, ValueError) as e:
+        raise TypeError(f"Failed to read file: {e}")
     
     
     if df.shape[1] < 2:
